@@ -1,3 +1,4 @@
+
 name: Production CI-CD Pipeline
 
 on:
@@ -46,4 +47,19 @@ jobs:
           tags: |
             manishgandla/production-ci-cd:latest
             manishgandla/production-ci-cd:${{ github.sha }}
-            
+
+      - name: Deploy to AWS EC2
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            docker pull manishgandla/production-ci-cd:${{ github.sha }}
+            docker rm -f production-ci-cd-container || true
+            docker run -d \
+              --name production-ci-cd-container \
+              -p 80:3000 \
+              --restart unless-stopped \
+              manishgandla/production-ci-cd:${{ github.sha }}
+
