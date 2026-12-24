@@ -1,13 +1,15 @@
+
 {
-  "name": "devops-projects",
+  "name": "production-ci-cd-pipeline",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Node.js application for an automated DevOps CI/CD pipeline",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["devops", "ci-cd", "docker", "nodejs"],
+  "author": "Manish Gandla",
   "license": "ISC",
   "type": "commonjs"
 }
